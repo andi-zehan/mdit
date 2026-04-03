@@ -1,0 +1,40 @@
+# Files Map
+
+- `files_map.md` - Top-level file index for the application source tree.
+- `AGENTS.md` - Repo-specific instruction to keep a single root-level `files_map.md`.
+- `.gitignore` - Ignore rules for generated build output and local artifacts.
+- `electron.vite.config.ts` - electron-vite build configuration for main, preload, and renderer bundles.
+- `index.html` - Renderer HTML entry point used by Vite.
+- `package.json` - Project manifest, scripts, runtime dependencies, and Electron Builder config.
+- `package-lock.json` - Locked npm dependency graph for reproducible installs.
+- `tsconfig.json` - Root TypeScript project references for node and web builds.
+- `tsconfig.node.json` - TypeScript configuration for Electron main and preload code.
+- `tsconfig.web.json` - TypeScript configuration for the React renderer code.
+- `electron/main.ts` - Electron app bootstrap, window lifecycle, IPC registration, and external link handling.
+- `electron/menu.ts` - Native application menu definition, including recent files and editor commands.
+- `electron/preload.ts` - Secure IPC bridge exposed to the renderer as `window.api`.
+- `electron/ipc/export.ts` - PDF export IPC using a hidden BrowserWindow and Chromium print-to-PDF.
+- `electron/ipc/file.ts` - File open/save dialogs, document IO, recent files, and unsaved-changes dialog IPC.
+- `electron/ipc/window.ts` - Window title, split ratio, settings persistence, and window bounds IPC.
+- `spec/mdit_prd.md` - Product requirements document for the Markdown editor v1.
+- `src/App.tsx` - Root app layout, persisted settings bootstrapping, and settings and shortcuts modal mounting.
+- `src/main.tsx` - React renderer entry point.
+- `src/components/Editor/MarkdownEditor.tsx` - CodeMirror wrapper component and editor lifecycle management.
+- `src/components/Editor/extensions.ts` - CodeMirror 6 extension setup, theming, spellcheck, selection styling, and update listeners.
+- `src/components/Guide/MarkdownGuide.tsx` - Clickable guide panel with centered action buttons that inserts or wraps Markdown syntax.
+- `src/components/Guide/guideItems.ts` - Markdown guide definitions, insertion templates, and inline syntax labels for learning Markdown notation.
+- `src/components/Layout/SettingsDialog.tsx` - Preferences modal for renderer settings such as theme and live preview.
+- `src/components/Layout/ShortcutsDialog.tsx` - Keyboard shortcuts reference dialog for app-level commands.
+- `src/components/Layout/SplitPane.tsx` - Resizable editor/preview split-pane component with persisted ratio.
+- `src/components/Layout/StatusBar.tsx` - Status bar showing cursor position, file type, line endings, and dirty state.
+- `src/components/Preview/MarkdownPreview.tsx` - Markdown preview pane, local image resolution, link handling, and scroll sync.
+- `src/components/Preview/renderer.ts` - markdown-it renderer configuration with plugins, code highlighting, and source-line markers.
+- `src/hooks/useDocumentActions.ts` - Document lifecycle hook for open/save/new/recent files, drag-and-drop, and close protection.
+- `src/hooks/useMenuEvents.ts` - Menu event hook for editor commands, zoom, preview refresh, shortcuts, and dialogs.
+- `src/store/appStore.ts` - Zustand application state for document data, UI settings, editor handle, and settings and shortcuts dialogs.
+- `src/themes/global.css` - Global CSS variables, theme tokens, and base renderer styles.
+- `src/types/global.d.ts` - Global `window.api` type declaration for the preload bridge.
+- `src/types/markdown-plugins.d.ts` - Ambient module declarations for markdown-it plugin packages without bundled types.
+- `src/utils/markdown.ts` - Shared Markdown insertion logic used by the bottom guide.
+- `src/utils/shortcuts.ts` - Shortcut reference data used by the keyboard shortcuts dialog.
+- `src/utils/path.ts` - Path helpers for file names and resolving local Markdown asset URLs.
